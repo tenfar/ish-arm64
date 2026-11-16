@@ -36,7 +36,8 @@ if not libarchive.found()
     endif
 endif
 
-if libarchive.found()
+if libarchive.found() and not meson.is_cross_build()
+    # Host-only tool; cannot link when cross-compiling for iOS.
     fakefsify_src = [
         'fakefsify.c',
         'fakefs.c',
